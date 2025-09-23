@@ -1,5 +1,5 @@
-### 네이밍 규칙
-<p><strong>클래스:</strong> PascalCase</p>
+## 네이밍 규칙
+### 클래스: PascalCase
 <pre><code class="language-java">// ✅ 올바른 예시
 ****public class UserService { }
 public class OrderController { }
@@ -11,7 +11,7 @@ public class userService { }
 public class order_controller { }
 public class MENUREPOSITORY { }
 </code></pre>
-메서드, 변수:</strong> camelCase</p>
+### 메서드, 변수: camelCase
 <pre><code class="language-java">private String userName;
 private List&lt;Menu&gt; coffeeMenuList;
 private boolean isValidUser;
@@ -25,9 +25,8 @@ private String user_name;
 private boolean IsValidUser;
 public void GetUserInfo() { }
 </code></pre>
-</li>
-<li>
-<p><strong>상수:</strong> UPPER_SNAKE_CASE</p>
+
+### 상수: UPPER_SNAKE_CASE
 <pre><code class="language-java">// ✅ 올바른 예시
 private static final int MAX_RETRY_COUNT = 3;
 private static final String DEFAULT_CURRENCY = &quot;KRW&quot;;
@@ -41,9 +40,7 @@ public enum OrderStatus {
 private static final int maxRetryCount = 3;
 private static final String defaultCurrency = &quot;KRW&quot;;
 </code></pre>
-</li>
-<li>
-<p><strong>패키지:</strong> 소문자</p>
+### 패키지 소문자
 <pre><code class="language-java">// ✅ 올바른 예시
 package com.coffee.order.controller;
 package com.coffee.order.service;
@@ -54,11 +51,7 @@ package com.coffee.order.dto.request;
 package com.Coffee.Order.Controller;
 package com.coffee.order.Controller;
 </code></pre>
-</li>
-</ul>
-</li>
-<li>
-<p>주석 작성</p>
+### 주석 작성
 <pre><code class="language-java">/**
  * 사용자 관련 비즈니스 로직을 처리하는 서비스 클래스
  * @author 담당자
@@ -84,24 +77,16 @@ public class UserService {
     }
 }
 </code></pre>
-</li>
-<li>
-<p>테스트 코드</p>
+### 테스트 코드
 <pre><code class="language-java">@Test
 @DisplayName(&quot;유효한 사용자 ID로 조회 시 사용자 정보를 반환한다&quot;)
 void findUser_WithValidUserId_ReturnsUserInfo() {
     // given, when, then 구조
 }
 </code></pre>
-</li>
-<li>
-<p>API 설계</p>
-<ul>
-<li>
-<p>가급적 표준 HTTP 상태 코드 사용</p>
-<ul>
-<li>
-<p>성공 응답 (2xx)</p>
+## API 설계
+### HTTP 표준 상태 코드 사용
+#### 성공 응답 (2xx) ####
 
 코드 | 사용 상황 | 설명
 -- | -- | --
@@ -110,11 +95,7 @@ void findUser_WithValidUserId_ReturnsUserInfo() {
 204 No Content | 삭제, 일부 수정 성공 | 반환할 데이터 없음
 
 
-</li>
-</ul>
-</li>
-<li>
-<p>일관성 있는 네이밍 및 응답 형식</p>
+### 일관성 있는 네이밍 및 응답 형식
 <ul>
 <li>명사 사용, 동사 사용 금지</li>
 <li>복수형 사용</li>
@@ -129,15 +110,15 @@ PUT    /api/users/{userId}           # 사용자 전체 수정
 PATCH  /api/users/{userId}           # 사용자 부분 수정
 DELETE /api/users/{userId}           # 사용자 삭제
 
-# 중첩 리소스
+✅ 중첩 리소스
 GET    /api/users/{userId}/orders           # 사용자의 주문 목록
 GET    /api/users/{userId}/orders/{orderId} # 사용자의 특정 주문
 
-# 검색/필터링
+✅ 검색/필터링
 GET    /api/users?keyword=김철수&amp;status=active
 GET    /api/orders?fromDate=2024-01-01&amp;toDate=2024-12-31
 
-# 특수 작업 예시
+✅ 특수 작업 예시
 POST   /api/users/{userId}/activate      # 사용자 활성화
 POST   /api/orders/{orderId}/cancel      # 주문 취소
 POST   /api/orders/{orderId}/confirm     # 주문 확인
@@ -149,12 +130,8 @@ GET    /api/user                  # 단수형 사용 금지
 GET    /api/user_orders           # 언더스코어 사용 금지
 POST   /api/createUser            # 동사 사용 금지
 </code></pre>
-</li>
-<li>
-<p>API 문서화</p>
-<ul>
-<li>
-<p>OpenAPI</p>
+## API 문서화
+### OpenAPI
 <pre><code class="language-java">@Configuration
 public class OpenApiConfig {
     @Bean
@@ -167,9 +144,7 @@ public class OpenApiConfig {
     }
 }
 </code></pre>
-</li>
-<li>
-<p>컨트롤러</p>
+### 컨트롤러
 <pre><code class="language-java">@RestController
 @RequestMapping(&quot;/api/users&quot;)
 @Tag(name = &quot;User&quot;, description = &quot;사용자 관리 API&quot;)
@@ -185,20 +160,11 @@ public class UserController {
     }
 }
 </code></pre>
-</li>
-<li>
-<p>@Tag: 간결하고 명확한 영문명 + 한 문장 설명</p>
-</li>
-<li>
-<p>@Operation summary: 동사로 시작하는 간결한 제목 (10-15자)</p>
-</li>
-<li>
-<p>@Operation description: 구체적인 동작과 주요 제약사항 (1-2문장)</p>
-</li>
-</ul>
-</li>
-<li>
-<p>API 응답 형식</p>
+#### @Tag: 간결하고 명확한 영문명 + 한 문장 설명
+#### @Operation summary: 동사로 시작하는 간결한 제목 (10-15자)
+#### @Operation description: 구체적인 동작과 주요 제약사항 (1-2문장)
+
+## API 응답 형식
 <pre><code class="language-java">{
   &quot;success&quot;: true,
   &quot;data&quot;: {...},
@@ -206,15 +172,7 @@ public class UserController {
   &quot;errorCode&quot;: null
 }
 </code></pre>
-</li>
-</ul>
-</li>
-<li>
-<p>기타 코드 구조</p>
-<ul>
-<li>메서드가 하나의 책임만을 가질 수 있도록 구현</li>
-<li>예외 처리 적극 활용</li>
-</ul>
-</li>
-</ul>
-<!-- notionvc: aff6d986-a4ec-4457-a7bb-60ca6a986868 -->
+
+## 기타 코드 구조 
+#### 메서드가 하나의 책임만을 가질 수 있도록 구현
+#### 예외 처리 적극 활용
