@@ -160,9 +160,9 @@ public class UserController {
     }
 }
 </code></pre>
-#### @Tag: 간결하고 명확한 영문명 + 한 문장 설명
-#### @Operation summary: 동사로 시작하는 간결한 제목 (10-15자)
-#### @Operation description: 구체적인 동작과 주요 제약사항 (1-2문장)
++ @Tag: 간결하고 명확한 영문명 + 한 문장 설명
++ @Operation summary: 동사로 시작하는 간결한 제목 (10-15자)
++ @Operation description: 구체적인 동작과 주요 제약사항 (1-2문장)
 
 ## API 응답 형식
 <pre><code class="language-java">{
@@ -174,5 +174,5 @@ public class UserController {
 </code></pre>
 
 ## 기타 코드 구조 
-#### 메서드가 하나의 책임만을 가질 수 있도록 구현
-#### 예외 처리 적극 활용
++ 메서드가 하나의 책임만을 가질 수 있도록 구현
++ 예외 처리 적극 활용
