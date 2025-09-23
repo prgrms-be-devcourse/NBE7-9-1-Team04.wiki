@@ -1,7 +1,4 @@
-<ul>
-<li>
-<ul>
-<li>
+### 네이밍 규칙
 <p><strong>클래스:</strong> PascalCase</p>
 <pre><code class="language-java">// ✅ 올바른 예시
 ****public class UserService { }
@@ -14,9 +11,7 @@ public class userService { }
 public class order_controller { }
 public class MENUREPOSITORY { }
 </code></pre>
-</li>
-<li>
-<p><strong>메서드, 변수:</strong> camelCase</p>
+메서드, 변수:</strong> camelCase</p>
 <pre><code class="language-java">private String userName;
 private List&lt;Menu&gt; coffeeMenuList;
 private boolean isValidUser;
