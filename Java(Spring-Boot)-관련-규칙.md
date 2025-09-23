@@ -1,7 +1,8 @@
 ## 네이밍 규칙
 ### 클래스: PascalCase
-<pre><code class="language-java">// ✅ 올바른 예시
-****public class UserService { }
+```java
+// ✅ 올바른 예시
+public class UserService { }
 public class OrderController { }
 public class MenuRepository { }
 public class PaymentDto { }
@@ -10,9 +11,10 @@ public class PaymentDto { }
 public class userService { }
 public class order_controller { }
 public class MENUREPOSITORY { }
-</code></pre>
+```
 ### 메서드, 변수: camelCase
-<pre><code class="language-java">private String userName;
+```java
+private String userName;
 private List&lt;Menu&gt; coffeeMenuList;
 private boolean isValidUser;
 
@@ -24,10 +26,11 @@ public boolean validatePaymentAmount(BigDecimal amount) { }
 private String user_name;
 private boolean IsValidUser;
 public void GetUserInfo() { }
-</code></pre>
+```
 
 ### 상수: UPPER_SNAKE_CASE
-<pre><code class="language-java">// ✅ 올바른 예시
+```java
+// ✅ 올바른 예시
 private static final int MAX_RETRY_COUNT = 3;
 private static final String DEFAULT_CURRENCY = &quot;KRW&quot;;
 private static final BigDecimal DELIVERY_FEE = new BigDecimal(&quot;3000&quot;);
@@ -39,9 +42,10 @@ public enum OrderStatus {
 // ❌ 잘못된 예시
 private static final int maxRetryCount = 3;
 private static final String defaultCurrency = &quot;KRW&quot;;
-</code></pre>
+```
 ### 패키지 소문자
-<pre><code class="language-java">// ✅ 올바른 예시
+```java
+// ✅ 올바른 예시
 package com.coffee.order.controller;
 package com.coffee.order.service;
 package com.coffee.order.repository;
@@ -50,9 +54,10 @@ package com.coffee.order.dto.request;
 // ❌ 잘못된 예시
 package com.Coffee.Order.Controller;
 package com.coffee.order.Controller;
-</code></pre>
+```
 ### 주석 작성
-<pre><code class="language-java">/**
+```java
+/**
  * 사용자 관련 비즈니스 로직을 처리하는 서비스 클래스
  * @author 담당자
  */
@@ -76,14 +81,15 @@ public class UserService {
         return userRepository.findById(userId).orElse(null);
     }
 }
-</code></pre>
+```
 ### 테스트 코드
-<pre><code class="language-java">@Test
+```java
+@Test
 @DisplayName(&quot;유효한 사용자 ID로 조회 시 사용자 정보를 반환한다&quot;)
 void findUser_WithValidUserId_ReturnsUserInfo() {
     // given, when, then 구조
 }
-</code></pre>
+```
 ## API 설계
 ### HTTP 표준 상태 코드 사용
 #### 성공 응답 (2xx) ####
@@ -101,8 +107,9 @@ void findUser_WithValidUserId_ReturnsUserInfo() {
 <li>복수형 사용</li>
 <li>소문자와 하이픈(-) 사용</li>
 <li>계층 구조는 슬래시(/)로 표현</li>
-</ul>
-<pre><code class="language-php">✅ 올바른 예시
+
+```php
+✅ 올바른 예시
 GET    /api/users                    # 사용자 목록 조회
 GET    /api/users/{userId}           # 특정 사용자 조회
 POST   /api/users                    # 사용자 생성
@@ -129,10 +136,11 @@ GET    /api/getUsers              # 동사 사용 금지
 GET    /api/user                  # 단수형 사용 금지
 GET    /api/user_orders           # 언더스코어 사용 금지
 POST   /api/createUser            # 동사 사용 금지
-</code></pre>
+```
 ## API 문서화
 ### OpenAPI
-<pre><code class="language-java">@Configuration
+```java
+@Configuration
 public class OpenApiConfig {
     @Bean
     public OpenAPI customOpenAPI() {
@@ -143,9 +151,10 @@ public class OpenApiConfig {
                 .version(&quot;1.0.0&quot;));
     }
 }
-</code></pre>
+```
 ### 컨트롤러
-<pre><code class="language-java">@RestController
+```java
+@RestController
 @RequestMapping(&quot;/api/users&quot;)
 @Tag(name = &quot;User&quot;, description = &quot;사용자 관리 API&quot;)
 public class UserController {
@@ -159,19 +168,20 @@ public class UserController {
         // 구현 내용
     }
 }
-</code></pre>
+```
 + @Tag: 간결하고 명확한 영문명 + 한 문장 설명
 + @Operation summary: 동사로 시작하는 간결한 제목 (10-15자)
 + @Operation description: 구체적인 동작과 주요 제약사항 (1-2문장)
 
 ## API 응답 형식
-<pre><code class="language-java">{
+```java
+{
   &quot;success&quot;: true,
   &quot;data&quot;: {...},
   &quot;message&quot;: &quot;성공적으로 처리되었습니다&quot;,
   &quot;errorCode&quot;: null
 }
-</code></pre>
+```
 
 ## 기타 코드 구조 
 + 메서드가 하나의 책임만을 가질 수 있도록 구현
