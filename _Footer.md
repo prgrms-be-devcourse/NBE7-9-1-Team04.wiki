@@ -26,16 +26,16 @@ Programmers 데브코스 7기 9회차 1차 프로젝트
 - **PUT /api/admin/menus/{menuId}** 사용  
 - **EditMenuForm**을 통해 입력받아 상태 업데이트
 
-### 📌 품절 처리 (isSoldOut 토글)
+### 품절 처리 (isSoldOut 토글)
 - 불필요한 전체 데이터 전송을 줄이기 위해 **PATCH** 매핑 사용  
 - **PATCH /api/admin/menus/{id}/isSoldOut**  
 - 토글 버튼으로 UI 반영 (**isSoldOut = true → 회색**, **false → 초록**)  
 
-### 📌 메뉴 삭제
+### 메뉴 삭제
 - 관리자는 필요 시 메뉴를 삭제할 수 있습니다.  
 - **DELETE /api/admin/menus/{menuId}** 호출 후 즉시 리스트에서 제거  
 
-### 📌 권한 검증
+### 권한 검증
 - 관리자는 **user.level == 0** 조건을 만족해야 CRUD 수행 가능  
 - 일반 사용자는 단순 조회만 허용  
 
