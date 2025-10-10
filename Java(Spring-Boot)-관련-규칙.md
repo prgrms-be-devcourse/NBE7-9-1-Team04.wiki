@@ -15,11 +15,11 @@ public class MENUREPOSITORY { }
 ### 메서드, 변수: camelCase
 ```java
 private String userName;
-private List&lt;Menu&gt; coffeeMenuList;
+private List<Menu> coffeeMenuList;
 private boolean isValidUser;
 
 public void getUserInfo() { }
-public List&lt;Order&gt; findOrdersByUserId(Long userId) { }
+public List<Order> findOrdersByUserId(Long userId) { }
 public boolean validatePaymentAmount(BigDecimal amount) { }
 
 // ❌ 잘못된 예시
@@ -32,8 +32,8 @@ public void GetUserInfo() { }
 ```java
 // ✅ 올바른 예시
 private static final int MAX_RETRY_COUNT = 3;
-private static final String DEFAULT_CURRENCY = &quot;KRW&quot;;
-private static final BigDecimal DELIVERY_FEE = new BigDecimal(&quot;3000&quot;);
+private static final String DEFAULT_CURRENCY = "KRW";
+private static final BigDecimal DELIVERY_FEE = new BigDecimal(3000);
 
 public enum OrderStatus {
     PENDING, CONFIRMED, PREPARING, READY, COMPLETED, CANCELLED
@@ -41,7 +41,7 @@ public enum OrderStatus {
 
 // ❌ 잘못된 예시
 private static final int maxRetryCount = 3;
-private static final String defaultCurrency = &quot;KRW&quot;;
+private static final String defaultCurrency = "KRW";
 ```
 ### 패키지 소문자
 ```java
@@ -74,7 +74,7 @@ public class UserService {
     public User findUser(Long userId) {
         // 입력 값 검증
         if (userId == null || userId &lt;= 0) {
-            throw new IllegalArgumentException(&quot;유효하지 않은 사용자 ID입니다.&quot;);
+            throw new IllegalArgumentException("유효하지 않은 사용자 ID입니다.");
         }
         
         // 데이터베이스에서 사용자 조회
